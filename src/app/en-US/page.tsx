@@ -138,14 +138,14 @@ export default function EnglishHomePage() {
     [formatVnNumber(productionTotals.year), "Output", productionPeriods.nam],
   ];
 
+  // HYDROLOGY block: water level (m) + discharges Q (m³/s).
   const waterLevels = [
     { label: "Current reservoir water level", value: productionInfo?.muc_nuoc_ho ?? "", unit: "m" },
-    { label: "Inflow to reservoir", value: productionInfo?.luu_luong_ve_ho ?? "", unit: "m³/s" },
-    {
-      label: "Average daily generation flow",
-      value: productionInfo?.luu_luong_phat_dien ?? "",
-      unit: "m³/s",
-    },
+    { label: "Inflow to reservoir (Q in)", value: productionInfo?.luu_luong_ve_ho ?? "", unit: "m³/s" },
+    { label: "Total discharge downstream", value: productionInfo?.q_ve_ha_du ?? "", unit: "m³/s" },
+    { label: "Spillway discharge", value: productionInfo?.q_tran ?? "", unit: "m³/s" },
+    { label: "Turbine discharge", value: productionInfo?.q_chay_may ?? "", unit: "m³/s" },
+    { label: "Outlet pipe discharge", value: productionInfo?.q_ong_xa ?? "", unit: "m³/s" },
   ];
 
   return (
@@ -277,10 +277,10 @@ export default function EnglishHomePage() {
               ))}
             </div>
 
-            {/* Right: Current Water Level */}
+            {/* Right: Hydrology */}
             <div className="relative flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
               <h3 className="text-center text-3xl font-bold text-cyan-700">
-                Current Water Level
+                HYDROLOGY
               </h3>
               <div className="mt-6 space-y-5">
                 {waterLevels.map((row) => (
@@ -288,7 +288,7 @@ export default function EnglishHomePage() {
                     <span className="shrink-0">{row.label}</span>
                     <span className="mb-1 flex-1 border-b border-dotted border-slate-300" />
                     <span className="shrink-0 font-bold text-cyan-700">
-                      {row.value} {row.unit}
+                      {row.value ? `${row.value} ${row.unit}` : "—"}
                     </span>
                   </div>
                 ))}

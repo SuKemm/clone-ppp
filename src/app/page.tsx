@@ -136,14 +136,14 @@ export default function Home() {
     [formatVnNumber(productionTotals.year), "Sản lượng", productionPeriods.nam],
   ];
 
+  // Khối THỦY VĂN: mực nước (m) + các lưu lượng Q (m³/s).
   const waterLevels = [
     { label: "Mực nước hồ hiện tại", value: productionInfo?.muc_nuoc_ho ?? "", unit: "m" },
-    { label: "Lưu lượng về hồ trung binh ngày", value: productionInfo?.luu_luong_ve_ho ?? "", unit: "m³/s" },
-    {
-      label: "Lưu lượng phát điện trung bình ngày",
-      value: productionInfo?.luu_luong_phat_dien ?? "",
-      unit: "m³/s",
-    },
+    { label: "Q về hồ", value: productionInfo?.luu_luong_ve_ho ?? "", unit: "m³/s" },
+    { label: "Tổng Q về hạ du", value: productionInfo?.q_ve_ha_du ?? "", unit: "m³/s" },
+    { label: "Q tràn", value: productionInfo?.q_tran ?? "", unit: "m³/s" },
+    { label: "Q Chạy máy", value: productionInfo?.q_chay_may ?? "", unit: "m³/s" },
+    { label: "Q Ống xả", value: productionInfo?.q_ong_xa ?? "", unit: "m³/s" },
   ];
 
   return (
@@ -281,10 +281,10 @@ export default function Home() {
               ))}
             </div>
 
-            {/* Bên phải: Mực nước hiện tại */}
+            {/* Bên phải: Thủy văn (mực nước + lưu lượng) */}
             <div className="relative flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
               <h3 className="text-center text-3xl font-bold text-cyan-700">
-                Mực nước hiện tại
+                THỦY VĂN
               </h3>
               <div className="mt-6 space-y-5">
                 {waterLevels.map((row) => (
@@ -292,7 +292,7 @@ export default function Home() {
                     <span className="shrink-0">{row.label}</span>
                     <span className="mb-1 flex-1 border-b border-dotted border-slate-300" />
                     <span className="shrink-0 font-bold text-cyan-700">
-                      {row.value} {row.unit}
+                      {row.value ? `${row.value} ${row.unit}` : "—"}
                     </span>
                   </div>
                 ))}

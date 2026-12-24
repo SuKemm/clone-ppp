@@ -682,7 +682,7 @@ export const COLLECTIONS: CollectionDef[] = [
     seed: [],
   },
   {
-    // CHỈ GIỮ 1 BẢN GHI DUY NHẤT: khối "Mực nước hiện tại" ở trang chủ luôn
+    // CHỈ GIỮ 1 BẢN GHI DUY NHẤT: khối "Thủy văn" ở trang chủ luôn
     // lấy bản ghi ĐẦU TIÊN của collection này. Ở /admin, chỉ cần bấm "Sửa"
     // trên mục có sẵn để cập nhật số liệu — không cần (và không nên) bấm
     // "+ Thêm mới" thêm bản ghi khác.
@@ -690,18 +690,26 @@ export const COLLECTIONS: CollectionDef[] = [
     // Sản lượng Ngày/Tuần/Tháng/Quý/Năm KHÔNG còn nhập ở đây — xem collection
     // "production-daily" ngay bên dưới: trang chủ tự CỘNG DỒN từ đó.
     id: "production-info",
-    label: "Mực nước hiện tại",
+    label: "Thủy văn (mực nước, lưu lượng)",
     fields: [
       { key: "muc_nuoc_ho", label: "Mực nước hồ hiện tại (m)", type: "text" },
-      { key: "luu_luong_ve_ho", label: "Lưu lượng về hồ (m³/s)", type: "text" },
-      { key: "luu_luong_phat_dien", label: "Lưu lượng phát điện trung bình ngày (m³/s)", type: "text" },
+      // Các mục Q bên dưới đều có đơn vị m³/s. Giữ nguyên key cũ
+      // "luu_luong_ve_ho" cho "Q về hồ" để số liệu đã nhập không bị mất.
+      { key: "luu_luong_ve_ho", label: "Q về hồ (m³/s)", type: "text" },
+      { key: "q_ve_ha_du", label: "Tổng Q về hạ du (m³/s)", type: "text" },
+      { key: "q_tran", label: "Q tràn (m³/s)", type: "text" },
+      { key: "q_chay_may", label: "Q Chạy máy (m³/s)", type: "text" },
+      { key: "q_ong_xa", label: "Q Ống xả (m³/s)", type: "text" },
       { key: "ngay_cap_nhat", label: "Ngày cập nhật số liệu", type: "date" },
     ],
     seed: [
       {
         muc_nuoc_ho: "410",
         luu_luong_ve_ho: "60",
-        luu_luong_phat_dien: "50",
+        q_ve_ha_du: "",
+        q_tran: "",
+        q_chay_may: "",
+        q_ong_xa: "",
         ngay_cap_nhat: "",
       },
     ],
