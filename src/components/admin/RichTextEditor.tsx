@@ -223,12 +223,25 @@ export const RichTextEditor = forwardRef<
           ],
 
           toolbar:
-            "undo redo | blocks | bold italic underline strikethrough | " +
+            "undo redo | blocks fontfamily fontsize | " +
+            "bold italic underline strikethrough | " +
             "forecolor backcolor | " +
             "alignleft aligncenter alignright alignjustify | " +
             "bullist numlist outdent indent | " +
             "link image media table charmap | " +
             "removeformat code | searchreplace fullscreen preview | help",
+
+          // Danh sách phông chữ (đều hiển thị tốt tiếng Việt trên mọi máy)
+          font_family_formats:
+            "Mặc định=system-ui,sans-serif;" +
+            "Arial=arial,helvetica,sans-serif;" +
+            "Tahoma=tahoma,arial,sans-serif;" +
+            "Verdana=verdana,geneva,sans-serif;" +
+            "Times New Roman=times new roman,times,serif;" +
+            "Georgia=georgia,palatino,serif;" +
+            "Courier New=courier new,courier,monospace",
+          font_size_formats:
+            "12px 13px 14px 16px 18px 20px 24px 28px 32px 36px",
 
           content_style:
             "body { font-family: system-ui, sans-serif; font-size: 14px; } " +
