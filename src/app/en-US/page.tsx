@@ -260,7 +260,7 @@ export default function EnglishHomePage() {
           {/* Bigger padding/text/min-height + same rounded corners as the
               "News" cards above (rounded-[1.5rem]) so these 3 blocks look
               roomy and consistent with the news cards, not tiny. */}
-          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+          <div className="mt-8 grid w-full gap-6 lg:grid-cols-3">
             {/* Left: 4 output cards (Day/Month/Quarter/Year) */}
             <div className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
               {productionStatus.map(([value, label, period], index) => (

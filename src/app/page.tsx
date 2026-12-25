@@ -265,7 +265,7 @@ export default function Home() {
               card "Tin tức" phía trên (rounded-[1.5rem]) để 3 khối này nhìn
               rộng rãi, đồng bộ với các ô tin tức ở trên, chứ không nhỏ xíu
               như trước. */}
-          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+          <div className="mt-8 grid w-full gap-6 lg:grid-cols-3">
             {/* Bên trái: 4 thẻ sản lượng (Ngày/Tháng/Quý/Năm) */}
             <div className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
               {productionStatus.map(([value, label, period], index) => (
