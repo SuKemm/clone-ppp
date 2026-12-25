@@ -257,28 +257,31 @@ export default function EnglishHomePage() {
           <h2 className="text-2xl font-semibold uppercase tracking-tight text-[#075B9F] md:text-3xl">
             Production Status
           </h2>
+          {/* Bigger padding/text/min-height + same rounded corners as the
+              "News" cards above (rounded-[1.5rem]) so these 3 blocks look
+              roomy and consistent with the news cards, not tiny. */}
           <div className="mt-8 grid gap-6 lg:grid-cols-3">
             {/* Left: 4 output cards (Day/Month/Quarter/Year) */}
-            <div className="grid gap-5 sm:grid-cols-2 lg:col-span-2">
+            <div className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
               {productionStatus.map(([value, label, period], index) => (
                 <div
                   key={`${period}-${index}`}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                  className="flex min-h-[200px] flex-col justify-center rounded-[1.5rem] border border-slate-200 bg-white p-8 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md"
                 >
-                  <div className="text-3xl font-bold text-cyan-700">{value}</div>
+                  <div className="text-4xl font-bold text-cyan-700">{value}</div>
                   <div className="mx-auto mt-4 h-px w-8 bg-slate-300" />
-                  <div className="mt-4 text-sm leading-6 text-slate-600">
+                  <div className="mt-4 text-base leading-6 text-slate-600">
                     {label}
                     <br />
                     {period}
                   </div>
-                  <div className="mt-1 text-sm font-bold text-cyan-700">(MWh)</div>
+                  <div className="mt-1 text-base font-bold text-cyan-700">(MWh)</div>
                 </div>
               ))}
             </div>
 
             {/* Right: Hydrology */}
-            <div className="relative flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <div className="relative flex h-full min-h-[200px] flex-col rounded-[1.5rem] border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
               <h3 className="text-center text-3xl font-bold text-cyan-700">
                 HYDROLOGY
               </h3>

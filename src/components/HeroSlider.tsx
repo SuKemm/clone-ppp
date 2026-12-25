@@ -53,10 +53,10 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
         />
       ))}
 
-      {/* Lớp phủ gradient + khẩu hiệu — hiện chữ ngay cả khi ảnh còn đang tải
-          (nhất là trên mạng di động chậm), tránh trang trông như "trống/đen"
-          trước khi ảnh nền load xong. */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-slate-950/10" />
+      {/* Lớp phủ gradient nhẹ — chỉ đủ tối phần đáy để chấm tròn/nút mũi tên
+          bên dưới còn nổi rõ, không che tối cả tấm ảnh banner như trước
+          (trước đây /85-/25-/10 làm ảnh nhìn tối hẳn đi). */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-slate-950/5 to-transparent" />
 
       {slides.length > 1 && (
         <>
